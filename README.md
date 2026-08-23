@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hostel Kitchen & Midnight Kitchen
 
-## Getting Started
+A full-stack, mobile-first food ordering system with automatic time-based mode switching.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Dual-Mode System**: Automatically switches between "Hostel Kitchen" (Warm UI, daytime prices) and "Midnight Kitchen" (Dark Neon UI, late-night prices) based on the `Asia/Kolkata` timezone.
+- **Shared Inventory**: Stock is unified across both modes.
+- **Atomic Stock Management**: Overselling is prevented via a PostgreSQL RPC function that locks the row, checks stock, and inserts the order atomically.
+- **Admin Dashboard**: Full dashboard to manage menu items, stock levels, order statuses, and operating hours.
+
+## Tech Stack
+
+- **Frontend**: Next.js 15 (App Router), React, TypeScript, Tailwind CSS
+- **State Management**: Zustand (with local storage persistence for the cart)
+- **Backend & Database**: Supabase (PostgreSQL, Supabase Auth, Row Level Security)
+- **Timezone Handling**: `date-fns-tz`
+
+## Setup Instructions
+
+### 1. Supabase Project Setup
+
+1. Create a new project on [Supabase](https://supabase.com).
+2. Go to the SQL Editor in your Supabase dashboard.
+3. Copy the contents of `supabase/migrations/20260823102100_initial_schema.sql` and run it to create tables, RPCs, and RLS policies.
+4. Copy the contents of `supabase/migrations/20260823102101_seed_data.sql` and run it to populate initial categories and menu items.
+
+### 2. Admin User Creation
+
+You need to create an admin user to access the dashboard.
+1. In your Supabase dashboard, go to **Authentication** -> **Users**.
+2. Click **Add user** -> **Create new user**.
+3. Enter an email (e.g., `admin@hostelkitchen.com`) and a password. Make sure to auto-confirm the email if necessary.
+
+### 3. Environment Variables
+
+Create a `.env.local` file in the root of your project:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 4. Running Locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install dependencies and start the development server:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+- Customer View: `/`
+- Admin Dashboard: `/admin/login`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment (Vercel)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push your code to a GitHub repository.
+2. Go to [Vercel](https://vercel.com) and import the repository.
+3. In the Environment Variables section, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+4. Deploy!
 
-## Deploy on Vercel
+## Important Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Timezone**: The application's active mode is calculated on the client/server using the `Asia/Kolkata` timezone strictly, ensuring consistency regardless of the user's physical location.
+- **Supabase Local**: You can also use the Supabase CLI (`npx supabase start`) to run the database locally using Docker. The migrations will run automatically.
