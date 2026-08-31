@@ -77,8 +77,13 @@ END;
 $$ language 'plpgsql';
 
 -- Add triggers to update updated_at
+DROP TRIGGER IF EXISTS update_settings_updated_at ON public.settings;
 CREATE TRIGGER update_settings_updated_at BEFORE UPDATE ON public.settings FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+DROP TRIGGER IF EXISTS update_menu_items_updated_at ON public.menu_items;
 CREATE TRIGGER update_menu_items_updated_at BEFORE UPDATE ON public.menu_items FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+DROP TRIGGER IF EXISTS update_orders_updated_at ON public.orders;
 CREATE TRIGGER update_orders_updated_at BEFORE UPDATE ON public.orders FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
 
 -- RPC Function to safely place an order and deduct stock atomically
@@ -174,5 +179,7 @@ CREATE POLICY "Admins have full access to menu items" ON public.menu_items FOR A
 CREATE POLICY "Admins have full access to orders" ON public.orders FOR ALL USING (auth.role() = 'authenticated');
 CREATE POLICY "Admins have full access to order items" ON public.order_items FOR ALL USING (auth.role() = 'authenticated');
 
--- Insert initial settings
-INSERT INTO public.settings (force_mode) VALUES ('automatic');
+-- Insert initial settings if none exist
+INSERT INTO public.settings (force_mode)
+SELECT 'automatic'
+WHERE NOT EXISTS (SELECT 1 FROM public.settings);

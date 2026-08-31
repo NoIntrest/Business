@@ -52,7 +52,7 @@ export default function AdminLogin() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-3 rounded-xl border bg-transparent outline-none focus:border-yellow-500 transition-colors"
-              placeholder="admin@hostelkitchen.com"
+              placeholder="harshakabhi12@gmail.com"
             />
           </div>
           <div>
@@ -78,9 +78,9 @@ export default function AdminLogin() {
 
         <div className="mt-6 text-center text-sm opacity-60 bg-gray-100 p-4 rounded-xl">
           <p className="font-semibold mb-1">Demo Credentials:</p>
-          <p>Email: <b>admin@hostelkitchen.com</b></p>
-          <p>Password: <b>password123</b></p>
-          <p className="text-xs mt-2 italic">(Make sure you ran the seed_admin.sql migration)</p>
+          <p>Email: <b>harshakabhi12@gmail.com</b></p>
+          <p>Password: <b>(The one you chose)</b></p>
+          <p className="text-xs mt-2 italic">You are now the official admin!</p>
         </div>
       </div>
     </div>

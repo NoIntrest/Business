@@ -18,7 +18,8 @@ export default async function Home() {
     .from('menu_items')
     .select('*')
     .eq('is_available', true)
-    .eq('is_archived', false);
+    .eq('is_archived', false)
+    .neq('name', 'Chicken Popcorn');
 
   if (catError || itemsError) {
     return (
