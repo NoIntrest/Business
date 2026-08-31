@@ -5,7 +5,17 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
     const body = await request.json();
-    
+    // Check time restriction for SBH
+    if (body.delivery_location === 'SBH') {
+      const now = new Date();
+      const istTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Kolkata"}));
+      const hours = istTime.getHours();
+      const minutes = istTime.getMinutes();
+      if (hours > 20 || (hours === 20 && minutes >= 30) || hours < 4) {
+        return NextResponse.json({ error: 'Sorry, we are not accepting orders to SBH after 8:30 PM.' }, { status: 400 });
+      }
+    }
+
     // Generate order number
     const prefix = body.mode === 'midnight' ? 'MK' : 'HK';
     const randomNum = Math.floor(1000 + Math.random() * 9000);

@@ -75,6 +75,19 @@ export default function CheckoutPage() {
     );
   }
 
+  const isSBHRestricted = () => {
+    const now = new Date();
+    const istTime = new Date(now.toLocaleString("en-US", {timeZone: "Asia/Kolkata"}));
+    const hours = istTime.getHours();
+    const minutes = istTime.getMinutes();
+    
+    // Restricted from 8:30 PM (20:30) until 4:00 AM
+    if (hours > 20 || (hours === 20 && minutes >= 30) || hours < 4) {
+      return true;
+    }
+    return false;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (mode === 'closed') {
@@ -83,6 +96,10 @@ export default function CheckoutPage() {
     }
     if (location === 'NBH' && !room.trim()) {
       toast.error('Room number is required for NBH.');
+      return;
+    }
+    if (location === 'SBH' && isSBHRestricted()) {
+      toast.error('Sorry, we are not accepting orders to SBH after 8:30 PM.');
       return;
     }
     if (phone.length < 10) {
@@ -196,12 +213,19 @@ export default function CheckoutPage() {
               </button>
               <button 
                 type="button"
-                onClick={() => setLocation('SBH')}
+                onClick={() => {
+                  if (isSBHRestricted()) {
+                    toast.error('Sorry, we are not accepting orders to SBH after 8:30 PM.');
+                    setLocation('NBH');
+                  } else {
+                    setLocation('SBH');
+                  }
+                }}
                 className={`py-3 rounded-xl font-bold border-2 transition-colors ${
                   location === 'SBH' 
                     ? (isMidnight ? 'border-rose-500 bg-rose-500/10 text-rose-500' : 'border-yellow-500 bg-yellow-500/10 text-yellow-600')
                     : 'border-transparent bg-gray-100 dark:bg-gray-800 opacity-60'
-                }`}
+                } ${isSBHRestricted() ? 'opacity-30 cursor-not-allowed line-through' : ''}`}
               >
                 SBH
               </button>
