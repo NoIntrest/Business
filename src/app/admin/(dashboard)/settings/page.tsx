@@ -20,6 +20,8 @@ export default async function SettingsPage() {
       low_stock_threshold: parseInt(formData.get('low_stock_threshold') as string, 10),
       restaurant_name: formData.get('restaurant_name') as string,
       contact_phone: formData.get('contact_phone') as string,
+      custom_notice_text: formData.get('custom_notice_text') as string,
+      custom_notice_active: formData.get('custom_notice_active') === 'on',
     };
 
     await supabase.from('settings').update(updates).eq('id', settings.id);
@@ -56,6 +58,27 @@ export default async function SettingsPage() {
             <p className="text-xs text-gray-500 mt-2">
               If set to Automatic, the system uses the timezone `Asia/Kolkata` and the schedules below.
             </p>
+          </div>
+        </div>
+
+        {/* Global Notification */}
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm space-y-4">
+          <div className="flex items-center justify-between border-b pb-2">
+            <h3 className="text-lg font-bold">Global Notification Banner</h3>
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" name="custom_notice_active" defaultChecked={settings.custom_notice_active} className="sr-only peer" />
+              <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+              <span className="ml-3 text-sm font-medium text-gray-900">Active</span>
+            </label>
+          </div>
+          <div>
+            <label className="block text-sm font-semibold mb-2">Notice Text</label>
+            <textarea
+              name="custom_notice_text"
+              defaultValue={settings.custom_notice_text || ''}
+              placeholder="e.g. We are experiencing heavy demand, deliveries may be delayed by 15 mins."
+              className="w-full p-3 border rounded-xl outline-none focus:border-gray-900 bg-gray-50 h-24 resize-none"
+            />
           </div>
         </div>
 

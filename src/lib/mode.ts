@@ -14,6 +14,8 @@ export interface Settings {
   hk_tagline: string;
   mk_tagline: string;
   contact_phone: string;
+  custom_notice_text: string | null;
+  custom_notice_active: boolean;
 }
 
 export function getCurrentMode(settings: Settings): Mode {

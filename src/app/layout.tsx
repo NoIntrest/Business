@@ -5,6 +5,7 @@ import { Providers } from '@/components/Providers';
 import { createClient } from '@/lib/supabase/server';
 import Navbar from '@/components/Navbar';
 import { SBHNotice } from '@/components/SBHNotice';
+import { CustomNotice } from '@/components/CustomNotice';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -31,6 +32,7 @@ export default async function RootLayout({
           <main className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 lg:p-8">
             {children}
           </main>
+          <CustomNotice />
           <SBHNotice />
         </Providers>
       </body>
